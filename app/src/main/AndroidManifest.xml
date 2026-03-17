@@ -129,5 +129,20 @@
             android:windowSoftInputMode="adjustNothing" />
 
         <activity android:name=".ui.playback.ExternalPlayerActivity" />
+
+        <receiver
+            android:name=".integration.engage.EngageBroadcastReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.google.android.engage.action.PUBLISH_RECOMMENDATION" />
+                <action android:name="com.google.android.engage.action.PUBLISH_FEATURED" />
+                <action android:name="com.google.android.engage.action.PUBLISH_CONTINUATION" />
+            </intent-filter>
+        </receiver>
+
+        <meta-data
+            android:name="com.google.android.engage.service.ENV"
+            android:value="PRODUCTION" />
     </application>
 </manifest>

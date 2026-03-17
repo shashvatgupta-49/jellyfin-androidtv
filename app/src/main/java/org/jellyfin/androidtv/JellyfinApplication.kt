@@ -16,6 +16,7 @@ import org.jellyfin.androidtv.data.repository.NotificationsRepository
 import org.jellyfin.androidtv.integration.LeanbackChannelWorker
 import org.jellyfin.androidtv.telemetry.TelemetryService
 import org.koin.android.ext.android.inject
+import org.jellyfin.androidtv.integration.engage.EngagePublisher
 import java.util.concurrent.TimeUnit
 
 @Suppress("unused")
@@ -36,6 +37,11 @@ class JellyfinApplication : Application() {
 	suspend fun onSessionStart() = withContext(Dispatchers.IO) {
 		val workManager by inject<WorkManager>()
 		val socketListener by inject<SocketHandler>()
+
+		// Schedule Engage publishing
+		EngagePublisher.publishPeriodically(this@JellyfinApplication)
+		EngagePublisher.publishRecommendations(this@JellyfinApplication)
+		EngagePublisher.publishContinuation(this@JellyfinApplication)
 
 		// Update background worker
 		launch {
