@@ -130,8 +130,11 @@ class StartupActivity : FragmentActivity() {
 		}.launchIn(lifecycleScope)
 
 	private suspend fun openNextActivity() {
+		val data = intent.data
 		val itemId = when {
-			intent.action == Intent.ACTION_VIEW && intent.data != null -> intent.data.toString()
+			intent.action == Intent.ACTION_VIEW && data != null -> {
+				if (data.scheme == "jellyfin") data.lastPathSegment else data.toString()
+			}
 			else -> intent.getStringExtra(EXTRA_ITEM_ID)
 		}?.toUUIDOrNull()
 		val itemIsUserView = intent.getBooleanExtra(EXTRA_ITEM_IS_USER_VIEW, false)

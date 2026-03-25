@@ -14,6 +14,7 @@ import org.acra.ACRA
 import org.jellyfin.androidtv.data.eventhandling.SocketHandler
 import org.jellyfin.androidtv.data.repository.NotificationsRepository
 import org.jellyfin.androidtv.integration.LeanbackChannelWorker
+import org.jellyfin.androidtv.publish.EngagePublisher
 import org.jellyfin.androidtv.telemetry.TelemetryService
 import org.koin.android.ext.android.inject
 import java.util.concurrent.TimeUnit
@@ -50,6 +51,8 @@ class JellyfinApplication : Application() {
 					.setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.MINUTES)
 					.build()
 			).await()
+
+			EngagePublisher.publishPeriodically(this@JellyfinApplication)
 		}
 
 		// Update WebSockets

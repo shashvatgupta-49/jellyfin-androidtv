@@ -105,6 +105,7 @@ dependencies {
 
 	// Kotlin
 	implementation(libs.kotlinx.coroutines)
+	implementation(libs.kotlinx.coroutines.play.services)
 	implementation(libs.kotlinx.serialization.json)
 
 	// Android(x)
@@ -122,6 +123,7 @@ dependencies {
 	implementation(libs.androidx.constraintlayout)
 	implementation(libs.androidx.recyclerview)
 	implementation(libs.androidx.work.runtime)
+	implementation(libs.engage.tv)
 	implementation(libs.bundles.androidx.lifecycle)
 	implementation(libs.androidx.window)
 	implementation(libs.androidx.cardview)
